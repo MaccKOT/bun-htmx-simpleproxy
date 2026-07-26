@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSONPlaceholder — HTMX Proxy Tester</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+    />
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        font-size: 0.85rem;
+      }
+      .card {
+        border-left: 3px solid var(--focus);
+        padding-left: 1rem;
+      }
+      .status {
+        font-size: 0.8rem;
+        opacity: 0.7;
+        margin-bottom: 0.5rem;
+      }
+      .error {
+        color: #e74c3c;
+      }
+      .success {
+        color: #2ecc71;
+      }
+      .empty {
+        opacity: 0.6;
+        font-style: italic;
+      }
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0.5rem 0;
+      }
+      .btn-group button {
+        margin: 0;
+        font-size: 0.85rem;
+        padding: 0.3rem 0.7rem;
+      }
+      section {
+        margin-bottom: 2rem;
+      }
+      #result {
+        margin-top: 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+        min-height: 4rem;
+        scroll-margin-top: 1rem;
+      }
+      .htmx-indicator {
+        display: none;
+      }
+      .htmx-request .htmx-indicator {
+        display: inline;
+      }
+      .htmx-request.htmx-indicator {
+        display: inline;
+      }
+      form.inline-form {
+        display: flex;
+        gap: 0.5rem;
+        align-items: end;
+        flex-wrap: wrap;
+      }
+      form.inline-form label {
+        font-size: 0.8rem;
+      }
+      form.inline-form input,
+      form.inline-form textarea {
+        margin: 0.2rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>JSONPlaceholder Proxy</h1>
+    <p>Bun → JSONPlaceholder → HTML fragments via HTMX.</p>
+
+    <!-- GET: Posts -->
+    <section>
+      <h2>Posts</h2>
+      <div class="btn-group">
+        <button hx-get="/api/posts" hx-target="#result" hx-swap="innerHTML">
+          GET /posts
+        </button>
+        <button hx-get="/api/posts/1" hx-target="#result" hx-swap="innerHTML">
+          GET /posts/1
+        </button>
+        <button
+          hx-get="/api/posts/1/comments"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /posts/1/comments
+        </button>
+        <button
+          hx-get="/api/comments?postId=1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /comments?postId=1
+        </button>
+      </div>
+    </section>
+
+    <!-- GET: Comments -->
+    <section>
+      <h2>Comments</h2>
+      <div class="btn-group">
+        <button hx-get="/api/comments" hx-target="#result" hx-swap="innerHTML">
+          GET /comments
+        </button>
+        <button
+          hx-get="/api/comments/1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /comments/1
+        </button>
+      </div>
+    </section>
+
+    <!-- GET: Albums & Photos -->
+    <section>
+      <h2>Albums &amp; Photos</h2>
+      <div class="btn-group">
+        <button hx-get="/api/albums" hx-target="#result" hx-swap="innerHTML">
+          GET /albums
+        </button>
+        <button hx-get="/api/albums/1" hx-target="#result" hx-swap="innerHTML">
+          GET /albums/1
+        </button>
+        <button
+          hx-get="/api/albums/1/photos"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /albums/1/photos
+        </button>
+        <button hx-get="/api/photos" hx-target="#result" hx-swap="innerHTML">
+          GET /photos
+        </button>
+        <button hx-get="/api/photos/1" hx-target="#result" hx-swap="innerHTML">
+          GET /photos/1
+        </button>
+      </div>
+    </section>
+
+    <!-- GET: Todos -->
+    <section>
+      <h2>Todos</h2>
+      <div class="btn-group">
+        <button hx-get="/api/todos" hx-target="#result" hx-swap="innerHTML">
+          GET /todos
+        </button>
+        <button hx-get="/api/todos/1" hx-target="#result" hx-swap="innerHTML">
+          GET /todos/1
+        </button>
+        <button
+          hx-get="/api/todos?userId=1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /todos?userId=1
+        </button>
+      </div>
+    </section>
+
+    <!-- GET: Users -->
+    <section>
+      <h2>Users</h2>
+      <div class="btn-group">
+        <button hx-get="/api/users" hx-target="#result" hx-swap="innerHTML">
+          GET /users
+        </button>
+        <button hx-get="/api/users/1" hx-target="#result" hx-swap="innerHTML">
+          GET /users/1
+        </button>
+        <button
+          hx-get="/api/users/1/albums"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /users/1/albums
+        </button>
+        <button
+          hx-get="/api/users/1/todos"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          GET /users/1/todos
+        </button>
+      </div>
+    </section>
+
+    <!-- POST -->
+    <section>
+      <h2>POST /posts</h2>
+      <form
+        class="inline-form"
+        hx-post="/api/posts"
+        hx-target="#result"
+        hx-swap="innerHTML"
+        hx-headers='{"Content-Type": "application/json"}'
+      >
+        <label
+          >Title
+          <input type="text" name="title" value="test post" required />
+        </label>
+        <label
+          >Body
+          <input type="text" name="body" value="some body text" required />
+        </label>
+        <label
+          >userId
+          <input type="number" name="userId" value="1" min="1" required />
+        </label>
+        <button type="submit">Send POST</button>
+      </form>
+    </section>
+
+    <!-- PUT -->
+    <section>
+      <h2>PUT /posts/1</h2>
+      <form
+        class="inline-form"
+        hx-put="/api/posts/1"
+        hx-target="#result"
+        hx-swap="innerHTML"
+        hx-headers='{"Content-Type": "application/json"}'
+      >
+        <label
+          >id
+          <input type="number" name="id" value="1" required />
+        </label>
+        <label
+          >Title
+          <input type="text" name="title" value="updated title" required />
+        </label>
+        <label
+          >Body
+          <input type="text" name="body" value="updated body" required />
+        </label>
+        <label
+          >userId
+          <input type="number" name="userId" value="1" min="1" required />
+        </label>
+        <button type="submit">Send PUT</button>
+      </form>
+    </section>
+
+    <!-- PATCH -->
+    <section>
+      <h2>PATCH /posts/1</h2>
+      <form
+        class="inline-form"
+        hx-patch="/api/posts/1"
+        hx-target="#result"
+        hx-swap="innerHTML"
+        hx-headers='{"Content-Type": "application/json"}'
+      >
+        <label
+          >Title
+          <input type="text" name="title" value="patched title" required />
+        </label>
+        <button type="submit">Send PATCH</button>
+      </form>
+    </section>
+
+    <!-- DELETE -->
+    <section>
+      <h2>DELETE</h2>
+      <div class="btn-group">
+        <button
+          hx-delete="/api/posts/1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          DELETE /posts/1
+        </button>
+        <button
+          hx-delete="/api/comments/1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          DELETE /comments/1
+        </button>
+        <button
+          hx-delete="/api/todos/1"
+          hx-target="#result"
+          hx-swap="innerHTML"
+        >
+          DELETE /todos/1
+        </button>
+      </div>
+    </section>
+
+    <!-- Result area -->
+    <div id="result">
+      <p class="empty">Response will appear here.</p>
+    </div>
+
+    <script>
+      // auto-scroll to result area after response is swapped in
+      document.body.addEventListener("htmx:afterOnLoad", () => {
+        document
+          .getElementById("result")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // serialize form fields into JSON body for htmx POST/PUT/PATCH
+      document.body.addEventListener("htmx:configRequest", (e) => {
+        const method = (e.detail.verb || "").toUpperCase();
+        if (["POST", "PUT", "PATCH"].includes(method)) {
+          const form = e.detail.elt.closest("form");
+          if (!form) return;
+          const fd = new FormData(form);
+          const obj = {};
+          for (const [key, val] of fd.entries()) {
+            // coerce numeric strings
+            obj[key] =
+              typeof val === "string" && /^\d+$/.test(val) ? Number(val) : val;
+          }
+          e.detail.parameters = {};
+          e.detail.body = JSON.stringify(obj);
+        }
+      });
+    </script>
+  </body>
+</html>
